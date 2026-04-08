@@ -3,91 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BurnFit - Elite Training</title>
-    <link rel="stylesheet" href="style.css">
+    <title>BurnFit Elite</title>
+    <style>
+        /* CSS PROFISSIONAL EMBUTIDO */
+        :root { --bg: #121418; --card: #1A1D23; --red: #E53935; --text: #FFFFFF; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 20px; }
+        
+        nav { 
+            display: flex; justify-content: space-around; background: #1A1D23; 
+            padding: 15px 5px; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #333;
+        }
+        nav button { 
+            background: none; border: none; color: #A0A0A0; font-weight: bold; 
+            font-size: 12px; text-transform: uppercase; cursor: pointer; padding: 10px 5px;
+        }
+        nav button.active-btn { color: var(--red); border-bottom: 2px solid var(--red); }
+
+        .tab-content { display: none; padding: 10px; animation: fadeIn 0.3s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .title { text-align: center; color: var(--red); text-transform: uppercase; margin: 20px 0; }
+        
+        .exercise-card { 
+            background: var(--card); margin: 10px; padding: 15px; border-radius: 12px; 
+            border: 1px solid #333; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        
+        .video-box { 
+            width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; 
+            margin: 10px 0; overflow: hidden; border: 1px solid #444;
+        }
+
+        input { 
+            width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; 
+            border: 1px solid #444; background: #000; color: #fff; box-sizing: border-box;
+        }
+
+        .save-btn { 
+            background: var(--red); color: #fff; width: 100%; padding: 15px; 
+            border: none; border-radius: 8px; font-weight: bold; margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
-    <nav id="tabs">
-        <button onclick="showTab('treinoA')">A: Superior</button>
-        <button onclick="showTab('treinoB')">B: Inferior</button>
-        <button onclick="showTab('treinoC')">C: Cardio</button>
-        <button onclick="showTab('progresso')">⚖️ Meta</button>
+
+    <nav>
+        <button id="btnA" class="active-btn" onclick="openTab('treinoA', 'btnA')">Treino A</button>
+        <button id="btnB" onclick="openTab('treinoB', 'btnB')">Treino B</button>
+        <button id="btnC" onclick="openTab('treinoC', 'btnC')">Treino C</button>
+        <button id="btnP" onclick="openTab('progresso', 'btnP')">Metas</button>
     </nav>
 
-    <main id="content">
-        <section id="treinoA" class="tab-content active">
-            <h2 class="title">Superior & Cardio</h2>
-            <div class="exercise-card">
-                <h3>Flexão (Push-up)</h3>
-                <p>Foco: Peitoral e Tríceps</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <input type="number" placeholder="Carga/Séries">
+    <div id="treinoA" class="tab-content active">
+        <h2 class="title">Superior e Cardio</h2>
+        <div class="exercise-card">
+            <h3>Flexão de Braço</h3>
+            <div class="video-box">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allowfullscreen></iframe>
             </div>
-            <div class="exercise-card">
-                <h3>Burpees</h3>
-                <p>Alta Intensidade - Queima Gordura</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <input type="number" placeholder="Reps feitas">
-            </div>
-        </section>
+            <input type="number" placeholder="Carga/Séries">
+        </div>
+    </div>
 
-        <section id="treinoB" class="tab-content">
-            <h2 class="title">Inferiores & Potência</h2>
-            <div class="exercise-card">
-                <h3>Agachamento (Squat)</h3>
-                <p>Mantenha a coluna reta</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <input type="number" placeholder="Carga (kg)">
+    <div id="treinoB" class="tab-content">
+        <h2 class="title">Membros Inferiores</h2>
+        <div class="exercise-card">
+            <h3>Agachamento Livre</h3>
+            <div class="video-box">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
             </div>
-            <div class="exercise-card">
-                <h3>Afundo (Lunge)</h3>
-                <p>Equilíbrio e Força</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/QOVaHwm-Q6U" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <input type="number" placeholder="Carga (kg)">
-            </div>
-        </section>
+            <input type="number" placeholder="Carga em kg">
+        </div>
+    </div>
 
-        <section id="treinoC" class="tab-content">
-            <h2 class="title">HIIT & Core</h2>
-            <div class="exercise-card">
-                <h3>Mountain Climber</h3>
-                <p>Velocidade Máxima!</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/kLh-uczlPLg" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <input type="text" placeholder="Tempo (seg)">
+    <div id="treinoC" class="tab-content">
+        <h2 class="title">HIIT e Abdomen</h2>
+        <div class="exercise-card">
+            <h3>Burpees</h3>
+            <div class="video-box">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
             </div>
-            <div class="exercise-card">
-                <h3>Prancha (Plank)</h3>
-                <p>Estabilização do Abdômen</p>
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/pSHjTRCQxIw" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <input type="text" placeholder="Tempo (seg)">
-            </div>
-        </section>
+            <input type="number" placeholder="Reps feitas">
+        </div>
+    </div>
 
-        <section id="progresso" class="tab-content">
-            <h2 class="title">Minha Evolução</h2>
-            <div class="goal-card">
-                <label>Peso Atual (kg):</label>
-                <input type="number" id="peso-atual" step="0.1">
-                <label>Meta Desejada (kg):</label>
-                <input type="number" id="peso-meta" step="0.1">
-                <button class="save-btn" onclick="salvarProgresso()">Salvar e Calcular</button>
-            </div>
-            <div id="stats"></div>
-        </section>
-    </main>
+    <div id="progresso" class="tab-content">
+        <h2 class="title">Minha Meta</h2>
+        <div class="exercise-card">
+            <label>Peso Atual (kg):</label>
+            <input type="number" id="p_atual">
+            <label>Meta (kg):</label>
+            <input type="number" id="p_meta">
+            <button class="save-btn" onclick="salvar()">Salvar Progresso</button>
+            <div id="resultado" style="margin-top:20px; text-align:center;"></div>
+        </div>
+    </div>
 
-    <script src="script.js"></script>
+    <script>
+        // LÓGICA DE NAVEGAÇÃO
+        function openTab(tabId, btnId) {
+            // Esconde todas as abas
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+            // Remove destaque dos botões
+            var buttons = document.querySelectorAll("nav button");
+            buttons.forEach(b => b.classList.remove("active-btn"));
+
+            // Mostra a aba atual e destaca o botão
+            document.getElementById(tabId).style.display = "block";
+            document.getElementById(btnId).classList.add("active-btn");
+        }
+
+        // LÓGICA DE SALVAMENTO
+        function salvar() {
+            const atual = document.getElementById('p_atual').value;
+            const meta = document.getElementById('p_meta').value;
+            if(atual && meta) {
+                const falta = (atual - meta).toFixed(1);
+                document.getElementById('resultado').innerHTML = `<h3>Faltam ${falta}kg! 🔥</h3>`;
+                localStorage.setItem('fit_atual', atual);
+                localStorage.setItem('fit_meta', meta);
+            }
+        }
+
+        // Carregar dados ao abrir
+        window.onload = () => {
+            const a = localStorage.getItem('fit_atual');
+            const m = localStorage.getItem('fit_meta');
+            if(a && m) {
+                document.getElementById('p_atual').value = a;
+                document.getElementById('p_meta').value = m;
+                salvar();
+            }
+        }
+    </script>
 </body>
 </html>
