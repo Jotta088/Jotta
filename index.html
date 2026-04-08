@@ -10,85 +10,79 @@
     <nav id="tabs">
         <button onclick="showTab('treinoA')">A: Superior</button>
         <button onclick="showTab('treinoB')">B: Inferior</button>
-        <button onclick="showTab('treinoC')">C: HIIT/Core</button>
+        <button onclick="showTab('treinoC')">C: Cardio</button>
         <button onclick="showTab('progresso')">⚖️ Meta</button>
     </nav>
 
     <main id="content">
         <section id="treinoA" class="tab-content active">
-            <h2 class="title">Treino A: Superiores & Cardio</h2>
-            
+            <h2 class="title">Superior & Cardio</h2>
             <div class="exercise-card">
-                <h3>Flexão de Braço (Push-ups)</h3>
-                <p>4 séries de 12-15 reps</p>
+                <h3>Flexão (Push-up)</h3>
+                <p>Foco: Peitoral e Tríceps</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
-                <input type="number" placeholder="Carga/Obs" id="carga-flexao">
+                <input type="number" placeholder="Carga/Séries">
             </div>
-
             <div class="exercise-card">
-                <h3>Burpees Explosivos</h3>
-                <p>4 séries de 10 reps (Sem descanso)</p>
+                <h3>Burpees</h3>
+                <p>Alta Intensidade - Queima Gordura</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <input type="number" placeholder="Repetições feitas" id="obs-burpee">
+                <input type="number" placeholder="Reps feitas">
             </div>
         </section>
 
         <section id="treinoB" class="tab-content">
-            <h2 class="title">Treino B: Inferiores & Potência</h2>
-            
+            <h2 class="title">Inferiores & Potência</h2>
             <div class="exercise-card">
-                <h3>Agachamento Livre</h3>
-                <p>4 séries de 15 reps</p>
+                <h3>Agachamento (Squat)</h3>
+                <p>Mantenha a coluna reta</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <input type="number" placeholder="Carga (kg)" id="carga-agacho">
+                <input type="number" placeholder="Carga (kg)">
             </div>
-
             <div class="exercise-card">
-                <h3>Afundo (Passada)</h3>
-                <p>3 séries de 12 reps cada perna</p>
+                <h3>Afundo (Lunge)</h3>
+                <p>Equilíbrio e Força</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/QOVaHwm-Q6U" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/QOVaHwm-Q6U" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <input type="number" placeholder="Carga (kg)" id="carga-afundo">
+                <input type="number" placeholder="Carga (kg)">
             </div>
         </section>
 
         <section id="treinoC" class="tab-content">
-            <h2 class="title">Treino C: Queima Máxima & Core</h2>
-            
+            <h2 class="title">HIIT & Core</h2>
             <div class="exercise-card">
-                <h3>Mountain Climbers (Alpinista)</h3>
-                <p>4 séries de 45 segundos</p>
+                <h3>Mountain Climber</h3>
+                <p>Velocidade Máxima!</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/kLh-uczlPLg" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/kLh-uczlPLg" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <input type="text" placeholder="Tempo/Obs" id="obs-climber">
+                <input type="text" placeholder="Tempo (seg)">
             </div>
-
             <div class="exercise-card">
-                <h3>Prancha Abdominal</h3>
-                <p>3 séries de 1 minuto</p>
+                <h3>Prancha (Plank)</h3>
+                <p>Estabilização do Abdômen</p>
                 <div class="video-container">
-                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/pSHjTRCQxIw" frameborder="0" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/pSHjTRCQxIw" frameborder="0" allowfullscreen></iframe>
                 </div>
-                <input type="text" placeholder="Tempo (seg)" id="obs-prancha">
+                <input type="text" placeholder="Tempo (seg)">
             </div>
         </section>
 
         <section id="progresso" class="tab-content">
-            <h2 class="title">Minha Meta de Emagrecimento</h2>
+            <h2 class="title">Minha Evolução</h2>
             <div class="goal-card">
                 <label>Peso Atual (kg):</label>
                 <input type="number" id="peso-atual" step="0.1">
-                <label>Meta (kg):</label>
+                <label>Meta Desejada (kg):</label>
                 <input type="number" id="peso-meta" step="0.1">
-                <button class="save-btn" onclick="salvarProgresso()">Salvar Progresso</button>
+                <button class="save-btn" onclick="salvarProgresso()">Salvar e Calcular</button>
             </div>
             <div id="stats"></div>
         </section>
