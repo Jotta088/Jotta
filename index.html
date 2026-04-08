@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurnFit - Elite Training</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="tabs">
+        <button onclick="showTab('treinoA')">A: Superior</button>
+        <button onclick="showTab('treinoB')">B: Inferior</button>
+        <button onclick="showTab('treinoC')">C: HIIT/Core</button>
+        <button onclick="showTab('progresso')">⚖️ Meta</button>
+    </nav>
+
+    <main id="content">
+        <section id="treinoA" class="tab-content active">
+            <h2 class="title">Treino A: Superiores & Cardio</h2>
+            
+            <div class="exercise-card">
+                <h3>Flexão de Braço (Push-ups)</h3>
+                <p>4 séries de 12-15 reps</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="number" placeholder="Carga/Obs" id="carga-flexao">
+            </div>
+
+            <div class="exercise-card">
+                <h3>Burpees Explosivos</h3>
+                <p>4 séries de 10 reps (Sem descanso)</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="number" placeholder="Repetições feitas" id="obs-burpee">
+            </div>
+        </section>
+
+        <section id="treinoB" class="tab-content">
+            <h2 class="title">Treino B: Inferiores & Potência</h2>
+            
+            <div class="exercise-card">
+                <h3>Agachamento Livre</h3>
+                <p>4 séries de 15 reps</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="number" placeholder="Carga (kg)" id="carga-agacho">
+            </div>
+
+            <div class="exercise-card">
+                <h3>Afundo (Passada)</h3>
+                <p>3 séries de 12 reps cada perna</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/QOVaHwm-Q6U" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="number" placeholder="Carga (kg)" id="carga-afundo">
+            </div>
+        </section>
+
+        <section id="treinoC" class="tab-content">
+            <h2 class="title">Treino C: Queima Máxima & Core</h2>
+            
+            <div class="exercise-card">
+                <h3>Mountain Climbers (Alpinista)</h3>
+                <p>4 séries de 45 segundos</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/kLh-uczlPLg" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="text" placeholder="Tempo/Obs" id="obs-climber">
+            </div>
+
+            <div class="exercise-card">
+                <h3>Prancha Abdominal</h3>
+                <p>3 séries de 1 minuto</p>
+                <div class="video-container">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/pSHjTRCQxIw" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <input type="text" placeholder="Tempo (seg)" id="obs-prancha">
+            </div>
+        </section>
+
+        <section id="progresso" class="tab-content">
+            <h2 class="title">Minha Meta de Emagrecimento</h2>
+            <div class="goal-card">
+                <label>Peso Atual (kg):</label>
+                <input type="number" id="peso-atual" step="0.1">
+                <label>Meta (kg):</label>
+                <input type="number" id="peso-meta" step="0.1">
+                <button class="save-btn" onclick="salvarProgresso()">Salvar Progresso</button>
+            </div>
+            <div id="stats"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
