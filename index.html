@@ -3,42 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BurnFit - Vegeta Mode</title>
+    <title>BurnFit - Elite</title>
     <style>
         :root { --bg: #0f1115; --card: #1a1d23; --red: #ff3131; --text: #ffffff; --gray: #8e8e93; }
-        body { background: var(--bg); color: var(--text); font-family: -apple-system, sans-serif; margin: 0; padding-bottom: 30px; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 30px; }
         
+        /* Menu Fixo */
         nav { 
             display: flex; overflow-x: auto; background: var(--card); 
             padding: 15px 5px; position: sticky; top: 0; z-index: 1000; 
             border-bottom: 2px solid #2c2c2e; scrollbar-width: none;
         }
-        nav::-webkit-scrollbar { display: none; }
         nav button { 
             background: none; border: none; color: var(--gray); font-weight: bold; 
             font-size: 11px; text-transform: uppercase; cursor: pointer; 
-            padding: 10px 18px; white-space: nowrap; transition: 0.3s;
+            padding: 10px 18px; white-space: nowrap;
         }
         nav button.active-btn { color: var(--red); border-bottom: 2px solid var(--red); }
 
-        .tab-content { display: none; padding: 15px; animation: fadeIn 0.4s; }
-        .active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Conteúdo */
+        .tab-content { display: none; padding: 15px; }
+        .active { display: block !important; }
 
-        .day-title { text-align: center; color: var(--red); text-transform: uppercase; margin: 10px 0; font-size: 1.1em; letter-spacing: 1px; }
+        .day-title { text-align: center; color: var(--red); text-transform: uppercase; margin: 15px 0; }
         
         .exercise-card { 
             background: var(--card); margin-bottom: 15px; padding: 20px; border-radius: 15px; 
-            border: 1px solid #2c2c2e; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid #2c2c2e;
         }
         
-        .ani-box { 
+        .img-box { 
             width: 100%; border-radius: 10px; margin: 15px 0; 
             background: #000; overflow: hidden; display: flex; justify-content: center;
         }
-        .ani-box img { width: 100%; max-width: 250px; height: auto; display: block; }
+        .img-box img { width: 100%; max-width: 300px; height: auto; }
 
-        .info-label { color: var(--red); font-weight: bold; font-size: 0.9em; }
         input { 
             width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; 
             border: 1px solid #3a3a3c; background: #000; color: #fff; box-sizing: border-box;
@@ -46,37 +45,72 @@
 
         .save-btn { 
             background: var(--red); color: #fff; width: 100%; padding: 18px; 
-            border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 10px;
+            border: none; border-radius: 12px; font-weight: bold; margin-top: 10px;
         }
-        .meta-container { background: #1c1c1e; padding: 20px; border-radius: 15px; text-align: center; }
     </style>
 </head>
 <body>
 
-    <nav id="navbar">
+    <nav>
         <button id="btn1" class="active-btn" onclick="openTab('segunda', 'btn1')">SEG (Peito)</button>
         <button id="btn2" onclick="openTab('terca', 'btn2')">TER (Costas)</button>
         <button id="btn3" onclick="openTab('quarta', 'btn3')">QUA (Pernas)</button>
         <button id="btn4" onclick="openTab('quinta', 'btn4')">QUI (Braços)</button>
         <button id="btn5" onclick="openTab('sexta', 'btn5')">SEX (Costas)</button>
         <button id="btn6" onclick="openTab('cardio', 'btn6')">🏃 Cardio/Abs</button>
-        <button id="btnP" onclick="openTab('progresso', 'btnP')">METAS</button>
+        <button id="btnP" onclick="openTab('progresso', 'btnP')">⚖️ Metas</button>
     </nav>
+
+    <div id="segunda" class="tab-content active">
+        <h2 class="day-title">Segunda: Peitoral</h2>
+        <div class="exercise-card">
+            <h3>Crossover no Cabo</h3>
+            <p>4 séries: 15-12-10-8 reps</p>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Peck Deck</h3>
+            <p>4 séries x 12-15 reps</p>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+    </div>
+
+    <div id="terca" class="tab-content">
+        <h2 class="day-title">Terça: Costas</h2>
+        <div class="exercise-card">
+            <h3>Puxada Alta</h3>
+            <p>4 séries x 12-15 reps</p>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+    </div>
+
+    <div id="quarta" class="tab-content">
+        <h2 class="day-title">Quarta: Pernas</h2>
+        <div class="exercise-card">
+            <h3>Leg Press</h3>
+            <p>4 séries x 12-15 reps</p>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+    </div>
+
+    <div id="quinta" class="tab-content">
+        <h2 class="day-title">Quinta: Braços</h2>
+        <div class="exercise-card">
+            <h3>Rosca Alternada</h3>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Tríceps Polia</h3>
+            <input type="number" placeholder="Carga (kg)">
+        </div>
+    </div>
 
     <div id="sexta" class="tab-content">
         <h2 class="day-title">Sexta: Costas</h2>
         <div class="exercise-card">
-            <h3>1. Puxada Alta</h3>
-            <div class="ani-box">
-                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHI3MnU0bTFxZzducHRidWsyNWc3dWdyMTR2MDBobTF1NjdjdDVwNSZjdD1n/MvedbKot538WY/giphy.gif" alt="Vegeta Treinando">
-            </div>
-            <p class="info-label">4 séries x 12-15 reps</p>
-            <input type="number" placeholder="Carga (kg)">
-        </div>
-        <div class="exercise-card">
-            <h3>2. Remada Sentada</h3>
-            <div class="ani-box">
-                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnYyd3JrbDlkMnQ0Ym9xdTFqdHVpMzN4NjJtMjgyMmN3Zzh0MzZyeSZjdD1n/At8TemfUYbtNS/giphy.gif" alt="Vegeta SSJ">
+            <h3>Puxada Alta / Remada</h3>
+            <div class="img-box">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHI3MnU0bTFxZzducHRidWsyNWc3dWdyMTR2MDBobTF1NjdjdDVwNSZjdD1n/MvedbKot538WY/giphy.gif">
             </div>
             <input type="number" placeholder="Carga (kg)">
         </div>
@@ -84,61 +118,62 @@
 
     <div id="cardio" class="tab-content">
         <h2 class="day-title">Cardio & Abdominal</h2>
-        
         <div class="exercise-card">
-            <h3>1. Esteira (HIIT)</h3>
-            <p class="info-label">20 min: 1 min rápido / 1 min lento</p>
-            <div class="ani-box">
-                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExODdxcDhhYmNxdXFmZW9yeXp0MjN4NjNqM3o2cmNydWdyNWN1N21yNiZjdD1n/IXT64I80e4Qj6/giphy.gif" alt="Vegeta Ativo">
+            <h3>HIIT Esteira (20 min)</h3>
+            <div class="img-box">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExODdxcDhhYmNxdXFmZW9yeXp0MjN4NjNqM3o2cmNydWdyNWN1N21yNiZjdD1n/IXT64I80e4Qj6/giphy.gif">
             </div>
         </div>
-
         <div class="exercise-card">
-            <h3>2. Abdominal e Prancha</h3>
-            <div class="ani-box">
-                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzAxaHFmN3pka3R0ZWNyMXJ4ZWwxaGcyMmIxdTR6NjB5cjVwNHpydyZjdD1n/6ozwFj8tPyKQ0/giphy.gif" alt="Vegeta Foco">
-            </div>
-            <p class="info-label">Variar exercícios até a falha</p>
+            <h3>Prancha / Abdominal</h3>
+            <input type="text" placeholder="Anotações">
         </div>
     </div>
 
     <div id="progresso" class="tab-content">
-        <h2 class="day-title">Minha Meta</h2>
-        <div class="meta-container">
+        <h2 class="day-title">Evolução</h2>
+        <div class="exercise-card">
             <label>Peso Atual (kg):</label>
             <input type="number" id="p_atual" step="0.1">
             <label>Meta (kg):</label>
             <input type="number" id="p_meta" step="0.1">
             <button class="save-btn" onclick="salvar()">Salvar</button>
-            <div id="resultado" style="margin-top:20px;"></div>
+            <div id="resultado" style="margin-top:20px; text-align: center;"></div>
         </div>
     </div>
 
     <script>
+        // Função de troca de aba simplificada
         function openTab(tabId, btnId) {
-            var contents = document.getElementsByClassName("tab-content");
-            for (var i = 0; i < contents.length; i++) { contents[i].style.display = "none"; }
-            var buttons = document.querySelectorAll("nav button");
+            // Esconde tudo
+            const contents = document.querySelectorAll(".tab-content");
+            contents.forEach(c => c.classList.remove("active"));
+            
+            // Remove destaque dos botões
+            const buttons = document.querySelectorAll("nav button");
             buttons.forEach(b => b.classList.remove("active-btn"));
-            document.getElementById(tabId).style.display = "block";
+
+            // Mostra o selecionado
+            document.getElementById(tabId).classList.add("active");
             document.getElementById(btnId).classList.add("active-btn");
-            document.getElementById(btnId).scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
 
+        // Função de salvar peso
         function salvar() {
             const atual = document.getElementById('p_atual').value;
             const meta = document.getElementById('p_meta').value;
             if(atual && meta) {
                 const falta = (atual - meta).toFixed(1);
-                document.getElementById('resultado').innerHTML = `<h3 style="color:#ff3131;">Faltam ${falta}kg</h3>`;
-                localStorage.setItem('fit_atual', atual);
-                localStorage.setItem('fit_meta', meta);
+                document.getElementById('resultado').innerHTML = `<h3>Faltam ${falta}kg 🔥</h3>`;
+                localStorage.setItem('peso_user', atual);
+                localStorage.setItem('meta_user', meta);
             }
         }
 
+        // Carrega dados ao abrir
         window.onload = () => {
-            const a = localStorage.getItem('fit_atual');
-            const m = localStorage.getItem('fit_meta');
+            const a = localStorage.getItem('peso_user');
+            const m = localStorage.getItem('meta_user');
             if(a && m) {
                 document.getElementById('p_atual').value = a;
                 document.getElementById('p_meta').value = m;
