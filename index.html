@@ -3,133 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BurnFit Elite</title>
+    <title>BurnFit - Weekly Elite</title>
     <style>
-        /* CSS PROFISSIONAL EMBUTIDO */
-        :root { --bg: #121418; --card: #1A1D23; --red: #E53935; --text: #FFFFFF; }
-        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 20px; }
+        :root { --bg: #0f1115; --card: #1a1d23; --red: #ff3131; --text: #ffffff; --gray: #8e8e93; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, sans-serif; margin: 0; padding-bottom: 30px; }
         
+        /* Menu de Navegação Superior - Scroll Horizontal para os dias */
         nav { 
-            display: flex; justify-content: space-around; background: #1A1D23; 
-            padding: 15px 5px; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #333;
+            display: flex; overflow-x: auto; background: var(--card); 
+            padding: 15px 5px; position: sticky; top: 0; z-index: 1000; 
+            border-bottom: 2px solid #2c2c2e; scrollbar-width: none;
         }
+        nav::-webkit-scrollbar { display: none; }
+        
         nav button { 
-            background: none; border: none; color: #A0A0A0; font-weight: bold; 
-            font-size: 12px; text-transform: uppercase; cursor: pointer; padding: 10px 5px;
+            background: none; border: none; color: var(--gray); font-weight: bold; 
+            font-size: 13px; text-transform: uppercase; cursor: pointer; 
+            padding: 10px 20px; white-space: nowrap; transition: 0.3s;
         }
         nav button.active-btn { color: var(--red); border-bottom: 2px solid var(--red); }
 
-        .tab-content { display: none; padding: 10px; animation: fadeIn 0.3s; }
+        .tab-content { display: none; padding: 15px; animation: fadeIn 0.4s; }
         .active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .title { text-align: center; color: var(--red); text-transform: uppercase; margin: 20px 0; }
+        .day-title { text-align: center; color: var(--red); text-transform: uppercase; margin: 10px 0; font-size: 1.2em; }
         
         .exercise-card { 
-            background: var(--card); margin: 10px; padding: 15px; border-radius: 12px; 
-            border: 1px solid #333; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            background: var(--card); margin-bottom: 15px; padding: 20px; border-radius: 15px; 
+            border: 1px solid #2c2c2e; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
         
-        .video-box { 
-            width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; 
-            margin: 10px 0; overflow: hidden; border: 1px solid #444;
+        /* Container para a animação do boneco */
+        .ani-box { 
+            width: 100%; border-radius: 10px; margin: 15px 0; 
+            background: #fff; overflow: hidden; display: flex; justify-content: center;
         }
+        .ani-box img { width: 100%; max-width: 300px; height: auto; display: block; }
 
         input { 
             width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; 
-            border: 1px solid #444; background: #000; color: #fff; box-sizing: border-box;
+            border: 1px solid #3a3a3c; background: #000; color: #fff; box-sizing: border-box;
         }
 
         .save-btn { 
-            background: var(--red); color: #fff; width: 100%; padding: 15px; 
-            border: none; border-radius: 8px; font-weight: bold; margin-top: 15px;
+            background: var(--red); color: #fff; width: 100%; padding: 18px; 
+            border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 20px;
         }
+
+        .meta-info { background: #1c1c1e; padding: 15px; border-radius: 10px; text-align: center; }
     </style>
 </head>
 <body>
 
-    <nav>
-        <button id="btnA" class="active-btn" onclick="openTab('treinoA', 'btnA')">Treino A</button>
-        <button id="btnB" onclick="openTab('treinoB', 'btnB')">Treino B</button>
-        <button id="btnC" onclick="openTab('treinoC', 'btnC')">Treino C</button>
-        <button id="btnP" onclick="openTab('progresso', 'btnP')">Metas</button>
+    <nav id="navbar">
+        <button id="btn1" class="active-btn" onclick="openTab('segunda', 'btn1')">SEG</button>
+        <button id="btn2" onclick="openTab('terca', 'btn2')">TER</button>
+        <button id="btn3" onclick="openTab('quarta', 'btn3')">QUA</button>
+        <button id="btn4" onclick="openTab('quinta', 'btn4')">QUI</button>
+        <button id="btn5" onclick="openTab('sexta', 'btn5')">SEX</button>
+        <button id="btnP" onclick="openTab('progresso', 'btnP')">METAS</button>
     </nav>
 
-    <div id="treinoA" class="tab-content active">
-        <h2 class="title">Superior e Cardio</h2>
+    <div id="segunda" class="tab-content active">
+        <h2 class="day-title">Segunda: Peitoral</h2>
         <div class="exercise-card">
-            <h3>Flexão de Braço</h3>
-            <div class="video-box">
-                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/iod8Z4vL0H8" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <input type="number" placeholder="Carga/Séries">
+            <h3>Supino Reto</h3>
+            <div class="ani-box"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1hYmNfcmVhbF9hYmNfcmVhbCZjdD1n/3o7TKL9urUjC6P0fyo/giphy.gif" alt="Supino"></div>
+            <p>4 séries de 10-12 reps</p>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Crucifixo</h3>
+            <div class="ani-box"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmR5cD1hYmNfcmVhbF9hYmNfcmVhbCZjdD1n/l0HlS9mK6W5H5H5XW/giphy.gif" alt="Crucifixo"></div>
+            <input type="number" placeholder="Peso (kg)">
         </div>
     </div>
 
-    <div id="treinoB" class="tab-content">
-        <h2 class="title">Membros Inferiores</h2>
+    <div id="terca" class="tab-content">
+        <h2 class="day-title">Terça: Costas</h2>
+        <div class="exercise-card">
+            <h3>Puxada Frontal</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif" alt="Puxada"></div>
+            <p>4 séries de 12 reps</p>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Remada Curvada</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Bent-Over-Row.gif" alt="Remada"></div>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+    </div>
+
+    <div id="quarta" class="tab-content">
+        <h2 class="day-title">Quarta: Quadríceps</h2>
         <div class="exercise-card">
             <h3>Agachamento Livre</h3>
-            <div class="video-box">
-                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/QKKZ9AGYTi4" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <input type="number" placeholder="Carga em kg">
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Squat.gif" alt="Agachamento"></div>
+            <p>4 séries de 15 reps</p>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Leg Press 45°</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Press.gif" alt="Leg Press"></div>
+            <input type="number" placeholder="Peso (kg)">
         </div>
     </div>
 
-    <div id="treinoC" class="tab-content">
-        <h2 class="title">HIIT e Abdomen</h2>
+    <div id="quinta" class="tab-content">
+        <h2 class="day-title">Quinta: Braços e Ombro</h2>
         <div class="exercise-card">
-            <h3>Burpees</h3>
-            <div class="video-box">
-                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/auBLPXO8F9M" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <input type="number" placeholder="Reps feitas">
+            <h3>Desenvolvimento Ombro</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Shoulder-Press.gif" alt="Ombro"></div>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Rosca Direta (Bíceps)</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Curl.gif" alt="Bíceps"></div>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Tríceps Pulley</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Pushdown.gif" alt="Tríceps"></div>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+    </div>
+
+    <div id="sexta" class="tab-content">
+        <h2 class="day-title">Sexta: Costas</h2>
+        <div class="exercise-card">
+            <h3>Remada Baixa</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif" alt="Remada Baixa"></div>
+            <p>4 séries de 12 reps</p>
+            <input type="number" placeholder="Peso (kg)">
+        </div>
+        <div class="exercise-card">
+            <h3>Puxada com Triângulo</h3>
+            <div class="ani-box"><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/V-bar-Lat-Pulldown.gif" alt="Puxada T"></div>
+            <input type="number" placeholder="Peso (kg)">
         </div>
     </div>
 
     <div id="progresso" class="tab-content">
-        <h2 class="title">Minha Meta</h2>
+        <h2 class="day-title">Minha Meta</h2>
         <div class="exercise-card">
             <label>Peso Atual (kg):</label>
-            <input type="number" id="p_atual">
+            <input type="number" id="p_atual" step="0.1">
             <label>Meta (kg):</label>
-            <input type="number" id="p_meta">
-            <button class="save-btn" onclick="salvar()">Salvar Progresso</button>
-            <div id="resultado" style="margin-top:20px; text-align:center;"></div>
+            <input type="number" id="p_meta" step="0.1">
+            <button class="save-btn" onclick="salvar()">Salvar Meta</button>
+            <div id="resultado" style="margin-top:25px;"></div>
         </div>
     </div>
 
     <script>
-        // LÓGICA DE NAVEGAÇÃO
         function openTab(tabId, btnId) {
-            // Esconde todas as abas
             var contents = document.getElementsByClassName("tab-content");
-            for (var i = 0; i < contents.length; i++) {
-                contents[i].style.display = "none";
-            }
-            // Remove destaque dos botões
+            for (var i = 0; i < contents.length; i++) { contents[i].style.display = "none"; }
+            
             var buttons = document.querySelectorAll("nav button");
             buttons.forEach(b => b.classList.remove("active-btn"));
 
-            // Mostra a aba atual e destaca o botão
             document.getElementById(tabId).style.display = "block";
             document.getElementById(btnId).classList.add("active-btn");
+            
+            // Faz o scroll automático para o botão no menu
+            document.getElementById(btnId).scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
 
-        // LÓGICA DE SALVAMENTO
         function salvar() {
             const atual = document.getElementById('p_atual').value;
             const meta = document.getElementById('p_meta').value;
             if(atual && meta) {
                 const falta = (atual - meta).toFixed(1);
-                document.getElementById('resultado').innerHTML = `<h3>Faltam ${falta}kg! 🔥</h3>`;
+                document.getElementById('resultado').innerHTML = `
+                    <div class="meta-info">
+                        <h3 style="color:#ff3131; margin:0;">Faltam ${falta}kg</h3>
+                        <p style="margin:5px 0 0 0; font-size:14px; color:#8e8e93;">Continue focado nos treinos!</p>
+                    </div>`;
                 localStorage.setItem('fit_atual', atual);
                 localStorage.setItem('fit_meta', meta);
             }
         }
 
-        // Carregar dados ao abrir
         window.onload = () => {
             const a = localStorage.getItem('fit_atual');
             const m = localStorage.getItem('fit_meta');
